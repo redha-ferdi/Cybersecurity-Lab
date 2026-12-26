@@ -1,0 +1,68 @@
+{
+  "event_count": 14,
+  "alert_count": 4,
+  "alerts": [
+    {
+      "alert_id": "A001",
+      "rule": "D001",
+      "severity": "medium",
+      "timestamp": "2026-01-15T09:04:30.000000Z",
+      "actor": "demo.operator",
+      "host": "lab-app-01",
+      "source_ip": "192.0.2.10",
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006"
+      ],
+      "detail": "Five failures in five minutes; investigate authentication context."
+    },
+    {
+      "alert_id": "A002",
+      "rule": "D002",
+      "severity": "high",
+      "timestamp": "2026-01-15T09:05:00.000000Z",
+      "actor": "demo.operator",
+      "host": "lab-app-01",
+      "source_ip": "192.0.2.10",
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "detail": "Successful authentication after a failure burst."
+    },
+    {
+      "alert_id": "A003",
+      "rule": "D003",
+      "severity": "high",
+      "timestamp": "2026-01-15T09:06:00.000000Z",
+      "actor": "demo.operator",
+      "host": "lab-app-01",
+      "source_ip": "192.0.2.10",
+      "evidence_ids": [
+        "E008"
+      ],
+      "detail": "Privileged-group change recorded; verify authorization and change ticket."
+    },
+    {
+      "alert_id": "A004",
+      "rule": "D004",
+      "severity": "medium",
+      "timestamp": "2026-01-15T09:10:00.000000Z",
+      "actor": "demo.operator",
+      "host": "lab-app-01",
+      "source_ip": "192.0.2.10",
+      "evidence_ids": [
+        "E009",
+        "E010"
+      ],
+      "detail": "105.00 MiB in 10 minutes to one external destination."
+    }
+  ]
+}
