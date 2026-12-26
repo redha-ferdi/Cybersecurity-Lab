@@ -56,3 +56,8 @@ Les seuils sont des exemples, pas des seuils universels pour un SOC. Les alertes
 Mon parcours en infrastructure, sécurité opérationnelle, gestion des incidents et systèmes critiques constitue le contexte de ce portfolio. Ce laboratoire est un projet de démonstration autonome, non un rapport d'incident réel ni une preuve de déploiement d'un SIEM commercial.
 
 **Redha Ferdi — Infrastructure & Operations / IT Architecture / Cybersecurity**
+
+## Interface de démonstration
+
+[Ouvrir le tableau de bord](dashboard/index.html) en local après téléchargement du dépôt (double-clic sur le fichier HTML). Aucun serveur, compte, dépendance externe ni accès réseau requis. Les indicateurs utilisent les exemples existants ; les résultats ne représentent pas un système réel.
+
