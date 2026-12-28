@@ -1,5 +1,11 @@
 # PUR-004 — Erreur applicative détaillée
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 004 Application Errors*
+<!-- pinkred:identity:end -->
+
 - Source : Exécuter le test PT-04 sur les fixtures HTTP loopback via l'export Pentest-Lab.
 - Règles à valider : WEB-04.
 - Référence : OWASP WSTG-ERRH-01. Mapping pédagogique, pas une attribution.

@@ -1,5 +1,11 @@
 # PUR-007 — Succès après échecs
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 007 Account Compromise*
+<!-- pinkred:identity:end -->
+
 - Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
 - Règles à valider : D001, D002, PR-002.
 - Référence : MITRE T1078 (hypothèse). Mapping pédagogique, pas une attribution.

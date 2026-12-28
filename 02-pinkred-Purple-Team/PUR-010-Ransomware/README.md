@@ -1,5 +1,11 @@
 # PUR-010 — Signal EDR malware (scénario ransomware)
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 010 Ransomware*
+<!-- pinkred:identity:end -->
+
 - Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
 - Règles à valider : PR-008.
 - Référence : MITRE non attribué. Mapping pédagogique, pas une attribution.

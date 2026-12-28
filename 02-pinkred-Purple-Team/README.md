@@ -1,5 +1,11 @@
 # Catalogue Purple Team
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection*
+<!-- pinkred:identity:end -->
+
 | ID | Scénario | Test / règle | Playbook | Référence |
 |---|---|---|---|---|
 | PUR-001 | Accès API non autorisé | PT-01 / WEB-01 | [PB-014](https://github.com/redha-ferdi/Cybersecurity/blob/main/09-Incident-Response/Playbooks/PB-014-Critical-Vulnerability.md) | OWASP WSTG-ATHZ-04 |

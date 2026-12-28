@@ -1,5 +1,11 @@
 # PUR-008 — Changement de privilège
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 008 Privilege Escalation*
+<!-- pinkred:identity:end -->
+
 - Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
 - Règles à valider : D003, PR-004.
 - Référence : MITRE T1098 (hypothèse). Mapping pédagogique, pas une attribution.

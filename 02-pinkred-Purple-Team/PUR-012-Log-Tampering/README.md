@@ -1,5 +1,11 @@
 # PUR-012 — Alerte intégrité des journaux
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 012 Log Tampering*
+<!-- pinkred:identity:end -->
+
 - Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
 - Règles à valider : PR-006.
 - Référence : MITRE T1070.001 (hypothèse). Mapping pédagogique, pas une attribution.

@@ -1,5 +1,11 @@
 # PUR-003 — Marqueur HTML non encodé
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 003 HTML Injection*
+<!-- pinkred:identity:end -->
+
 - Source : Exécuter le test PT-03 sur les fixtures HTTP loopback via l'export Pentest-Lab.
 - Règles à valider : WEB-03.
 - Référence : OWASP WSTG (validation entrée/sortie). Mapping pédagogique, pas une attribution.

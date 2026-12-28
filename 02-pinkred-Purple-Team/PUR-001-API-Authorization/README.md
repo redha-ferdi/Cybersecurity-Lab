@@ -1,5 +1,11 @@
 # PUR-001 — Accès API non autorisé
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 001 API Authorization*
+<!-- pinkred:identity:end -->
+
 - Source : Exécuter le test PT-01 sur les fixtures HTTP loopback via l'export Pentest-Lab.
 - Règles à valider : WEB-01.
 - Référence : OWASP WSTG-ATHZ-04. Mapping pédagogique, pas une attribution.

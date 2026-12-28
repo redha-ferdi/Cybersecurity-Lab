@@ -1,5 +1,11 @@
 # PUR-006 — Échecs auth répétés
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 006 Brute Force*
+<!-- pinkred:identity:end -->
+
 - Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
 - Règles à valider : D001, PR-001.
 - Référence : MITRE T1110. Mapping pédagogique, pas une attribution.

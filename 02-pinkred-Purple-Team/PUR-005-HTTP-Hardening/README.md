@@ -1,5 +1,11 @@
 # PUR-005 — Durcissement HTTP
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 005 HTTP Hardening*
+<!-- pinkred:identity:end -->
+
 - Source : Exécuter le test PT-05 sur les fixtures HTTP loopback via l'export Pentest-Lab.
 - Règles à valider : WEB-05.
 - Référence : OWASP Secure Headers. Mapping pédagogique, pas une attribution.

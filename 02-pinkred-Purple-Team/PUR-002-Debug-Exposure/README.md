@@ -1,5 +1,11 @@
 # PUR-002 — Interface de diagnostic
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 002 Debug Exposure*
+<!-- pinkred:identity:end -->
+
 - Source : Exécuter le test PT-02 sur les fixtures HTTP loopback via l'export Pentest-Lab.
 - Règles à valider : WEB-02.
 - Référence : OWASP WSTG (configuration). Mapping pédagogique, pas une attribution.

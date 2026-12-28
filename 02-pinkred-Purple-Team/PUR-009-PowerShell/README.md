@@ -1,5 +1,11 @@
 # PUR-009 — Alerte PowerShell
 
+<!-- pinkred:identity:start -->
+**pinkred Blue & Purple Team Lab — Redha Ferdi**
+
+*Sécurité opérationnelle · SOC, détection et réponse aux incidents — Exercices coordonnés de simulation et détection / PUR 009 PowerShell*
+<!-- pinkred:identity:end -->
+
 - Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
 - Règles à valider : PR-005.
 - Référence : MITRE T1059.001 (hypothèse). Mapping pédagogique, pas une attribution.
