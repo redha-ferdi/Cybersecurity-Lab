@@ -1,5 +1,4 @@
 # Catalogue Purple Team
-**pinkred · Redha Ferdi · 2026**
 
 | ID | Scénario | Test / règle | Playbook | Référence |
 |---|---|---|---|---|
@@ -17,3 +16,11 @@
 | PUR-012 | Alerte intégrité des journaux | PR-006 | [PB-006](https://github.com/redha-ferdi/Cybersecurity/blob/main/09-Incident-Response/Playbooks/PB-006-Log-Tampering.md) | MITRE T1070.001 (hypothèse) |
 
 [Catalogue machine](catalog.json). WEB-01..05 : contrôles locaux sur preuves de test, pas détection native SIEM. Dxxx : moteur SOC local. PR-xxx : moteur de référence Cybersecurity. Les contrôles négatifs synthétiques ne sont pas des preuves de correction en production.
+
+<!-- pinkred:signature:start -->
+Projet personnel de démonstration technique, développé dans le cadre de ma veille technologique et de ma démarche d'amélioration continue. Les scénarios sont documentés et validés dans un environnement de laboratoire contrôlé.
+
+La validation porte exclusivement sur les scénarios explicitement testés ; les limites, prérequis et éléments non testés restent indiqués dans la documentation.
+
+**Redha Ferdi | pinkred**
+<!-- pinkred:signature:end -->

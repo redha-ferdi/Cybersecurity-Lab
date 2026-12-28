@@ -1,5 +1,4 @@
 # PUR-003 — Marqueur HTML non encodé
-**pinkred · Redha Ferdi · 2026**
 
 - Source : Exécuter le test PT-03 sur les fixtures HTTP loopback via l'export Pentest-Lab.
 - Règles à valider : WEB-03.
@@ -13,3 +12,11 @@
 4. Vérifier encodage de sortie ; marqueur inerte, aucune exécution JavaScript.
 5. Documenter la décision humaine et les preuves minimisées.
 6. Comparer les preuves de la variante corrigée. Vérifier que le signal attendu disparaît, sans conclure à l'absence de risque.
+
+<!-- pinkred:signature:start -->
+Projet personnel de démonstration technique, développé dans le cadre de ma veille technologique et de ma démarche d'amélioration continue. Les scénarios sont documentés et validés dans un environnement de laboratoire contrôlé.
+
+La validation porte exclusivement sur les scénarios explicitement testés ; les limites, prérequis et éléments non testés restent indiqués dans la documentation.
+
+**Redha Ferdi | pinkred**
+<!-- pinkred:signature:end -->
