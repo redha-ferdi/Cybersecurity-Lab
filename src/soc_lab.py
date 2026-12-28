@@ -1,3 +1,4 @@
+# Author: Redha Ferdi | Brand: pinkred | 2026
 """Offline SOC detection and reporting for synthetic JSONL events."""
 import argparse
 from collections import defaultdict, deque

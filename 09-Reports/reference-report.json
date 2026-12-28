@@ -1,0 +1,1154 @@
+{
+  "brand": "pinkred",
+  "author": "Redha Ferdi",
+  "schema": "pinkred.purple.report.v1",
+  "scope": "Local fixtures only; no native commercial SIEM validation",
+  "actions_executed": false,
+  "scenarios": [
+    {
+      "id": "PUR-001",
+      "title": "Accès API non autorisé",
+      "playbook": "PB-014",
+      "expected": [
+        "WEB-01"
+      ],
+      "mode": "loopback_pre_post",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier identité et autorisation objet ; corriger le contrôle côté serveur.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "WEB-01"
+          ],
+          "web_observation": {
+            "test_id": "PT-01",
+            "phase": "before",
+            "status": 200,
+            "observations": {
+              "foreign_demo_record_returned": true
+            }
+          }
+        },
+        "negative": {
+          "rule_ids": [],
+          "web_observation": {
+            "test_id": "PT-01",
+            "phase": "after",
+            "status": 404,
+            "observations": {
+              "foreign_demo_record_returned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PUR-002",
+      "title": "Interface de diagnostic",
+      "playbook": "PB-014",
+      "expected": [
+        "WEB-02"
+      ],
+      "mode": "loopback_pre_post",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier exposition et nécessité ; désactiver diagnostic public.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "WEB-02"
+          ],
+          "web_observation": {
+            "test_id": "PT-02",
+            "phase": "before",
+            "status": 200,
+            "observations": {
+              "demo_metadata_exposed": true
+            }
+          }
+        },
+        "negative": {
+          "rule_ids": [],
+          "web_observation": {
+            "test_id": "PT-02",
+            "phase": "after",
+            "status": 404,
+            "observations": {
+              "demo_metadata_exposed": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PUR-003",
+      "title": "Marqueur HTML non encodé",
+      "playbook": "PB-014",
+      "expected": [
+        "WEB-03"
+      ],
+      "mode": "loopback_pre_post",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier encodage de sortie ; marqueur inerte, aucune exécution JavaScript.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "WEB-03"
+          ],
+          "web_observation": {
+            "test_id": "PT-03",
+            "phase": "before",
+            "status": 200,
+            "observations": {
+              "raw_marker": true,
+              "encoded_marker": false
+            }
+          }
+        },
+        "negative": {
+          "rule_ids": [],
+          "web_observation": {
+            "test_id": "PT-03",
+            "phase": "after",
+            "status": 200,
+            "observations": {
+              "raw_marker": false,
+              "encoded_marker": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PUR-004",
+      "title": "Erreur applicative détaillée",
+      "playbook": "PB-014",
+      "expected": [
+        "WEB-04"
+      ],
+      "mode": "loopback_pre_post",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier logs et réponse ; retourner un message générique.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "WEB-04"
+          ],
+          "web_observation": {
+            "test_id": "PT-04",
+            "phase": "before",
+            "status": 500,
+            "observations": {
+              "internal_component_exposed": true
+            }
+          }
+        },
+        "negative": {
+          "rule_ids": [],
+          "web_observation": {
+            "test_id": "PT-04",
+            "phase": "after",
+            "status": 400,
+            "observations": {
+              "internal_component_exposed": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PUR-005",
+      "title": "Durcissement HTTP",
+      "playbook": "PB-014",
+      "expected": [
+        "WEB-05"
+      ],
+      "mode": "loopback_pre_post",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Comparer en-têtes attendus et constatés ; appliquer configuration approuvée. Contrôle de posture, pas une alerte SOC native.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "WEB-05"
+          ],
+          "web_observation": {
+            "test_id": "PT-05",
+            "phase": "before",
+            "status": 200,
+            "observations": {
+              "missing_or_incorrect_headers": [
+                "x-content-type-options",
+                "content-security-policy",
+                "referrer-policy"
+              ]
+            }
+          }
+        },
+        "negative": {
+          "rule_ids": [],
+          "web_observation": {
+            "test_id": "PT-05",
+            "phase": "after",
+            "status": 200,
+            "observations": {
+              "missing_or_incorrect_headers": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PUR-006",
+      "title": "Échecs auth répétés",
+      "playbook": "PB-001",
+      "expected": [
+        "D001",
+        "PR-001"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier identité, source et fenêtre de corrélation ; revue humaine.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "D001",
+            "PR-001"
+          ],
+          "soc_alerts": [
+            {
+              "alert_id": "A001",
+              "rule": "D001",
+              "severity": "medium",
+              "timestamp": "2026-01-15T09:02:00.000000Z",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "evidence_ids": [
+                "PUR-006-D-0",
+                "PUR-006-D-1",
+                "PUR-006-D-2",
+                "PUR-006-D-3",
+                "PUR-006-D-4"
+              ],
+              "detail": "Five failures in five minutes; investigate authentication context."
+            }
+          ],
+          "soc_events": [
+            {
+              "id": "PUR-006-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-1",
+              "timestamp": "2026-01-15T09:00:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-2",
+              "timestamp": "2026-01-15T09:01:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-3",
+              "timestamp": "2026-01-15T09:01:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-4",
+              "timestamp": "2026-01-15T09:02:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            }
+          ],
+          "reference_alerts": [
+            {
+              "rule_id": "PR-001",
+              "title": "Échecs répétés",
+              "severity": "medium",
+              "mitre": "T1110",
+              "timestamp": "2026-01-15T09:02:00Z",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "host": "demo-host",
+              "source": "synthetic",
+              "event_ids": [
+                "PUR-006-PR-0",
+                "PUR-006-PR-1",
+                "PUR-006-PR-2",
+                "PUR-006-PR-3",
+                "PUR-006-PR-4"
+              ],
+              "count": 5,
+              "status": "review_required",
+              "description": "5 échecs même compte et IP, fenêtre fixe UTC de 5 min",
+              "alert_id": "AL-0001"
+            }
+          ],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-1",
+              "timestamp": "2026-01-15T09:00:30+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-2",
+              "timestamp": "2026-01-15T09:01:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-3",
+              "timestamp": "2026-01-15T09:01:30+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-4",
+              "timestamp": "2026-01-15T09:02:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "soc_alerts": [],
+          "soc_events": [
+            {
+              "id": "PUR-006-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-1",
+              "timestamp": "2026-01-15T09:00:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-2",
+              "timestamp": "2026-01-15T09:01:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-006-D-3",
+              "timestamp": "2026-01-15T09:01:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            }
+          ],
+          "reference_alerts": [],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-1",
+              "timestamp": "2026-01-15T09:00:30+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-2",
+              "timestamp": "2026-01-15T09:01:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            },
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-006-PR-3",
+              "timestamp": "2026-01-15T09:01:30+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_failure",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PUR-007",
+      "title": "Succès après échecs",
+      "playbook": "PB-002",
+      "expected": [
+        "D001",
+        "D002",
+        "PR-002"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Corréler authentification et contexte ; vérifier MFA et session.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "D001",
+            "D002",
+            "PR-002"
+          ],
+          "soc_alerts": [
+            {
+              "alert_id": "A001",
+              "rule": "D001",
+              "severity": "medium",
+              "timestamp": "2026-01-15T09:02:00.000000Z",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "evidence_ids": [
+                "PUR-007-D-0",
+                "PUR-007-D-1",
+                "PUR-007-D-2",
+                "PUR-007-D-3",
+                "PUR-007-D-4"
+              ],
+              "detail": "Five failures in five minutes; investigate authentication context."
+            },
+            {
+              "alert_id": "A002",
+              "rule": "D002",
+              "severity": "high",
+              "timestamp": "2026-01-15T09:02:30.000000Z",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "evidence_ids": [
+                "PUR-007-D-0",
+                "PUR-007-D-1",
+                "PUR-007-D-2",
+                "PUR-007-D-3",
+                "PUR-007-D-4",
+                "PUR-007-D-5"
+              ],
+              "detail": "Successful authentication after a failure burst."
+            }
+          ],
+          "soc_events": [
+            {
+              "id": "PUR-007-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-1",
+              "timestamp": "2026-01-15T09:00:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-2",
+              "timestamp": "2026-01-15T09:01:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-3",
+              "timestamp": "2026-01-15T09:01:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-4",
+              "timestamp": "2026-01-15T09:02:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-5",
+              "timestamp": "2026-01-15T09:02:30.000000Z",
+              "kind": "auth_success",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            }
+          ],
+          "reference_alerts": [
+            {
+              "rule_id": "PR-002",
+              "title": "Connexion à examiner",
+              "severity": "medium",
+              "mitre": "T1078",
+              "timestamp": "2026-01-15T09:00:00Z",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "host": "demo-host",
+              "source": "synthetic",
+              "event_ids": [
+                "PUR-007-PR-0"
+              ],
+              "count": 1,
+              "status": "review_required",
+              "description": "Connexion signalée par le scénario",
+              "alert_id": "AL-0001"
+            }
+          ],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-007-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_success",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "soc_alerts": [],
+          "soc_events": [
+            {
+              "id": "PUR-007-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-1",
+              "timestamp": "2026-01-15T09:00:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-2",
+              "timestamp": "2026-01-15T09:01:00.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-3",
+              "timestamp": "2026-01-15T09:01:30.000000Z",
+              "kind": "auth_failure",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            },
+            {
+              "id": "PUR-007-D-5",
+              "timestamp": "2026-01-15T09:02:30.000000Z",
+              "kind": "auth_success",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            }
+          ],
+          "reference_alerts": [],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-007-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "auth_success",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PUR-008",
+      "title": "Changement de privilège",
+      "playbook": "PB-004",
+      "expected": [
+        "D003",
+        "PR-004"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier ticket de changement, identité et groupe.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "D003",
+            "PR-004"
+          ],
+          "soc_alerts": [
+            {
+              "alert_id": "A001",
+              "rule": "D003",
+              "severity": "high",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "evidence_ids": [
+                "PUR-008-D-0"
+              ],
+              "detail": "Privileged-group change recorded; verify authorization and change ticket."
+            }
+          ],
+          "soc_events": [
+            {
+              "id": "PUR-008-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "privileged_group_add",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            }
+          ],
+          "reference_alerts": [
+            {
+              "rule_id": "PR-004",
+              "title": "Modification de droits sensibles",
+              "severity": "high",
+              "mitre": "T1098",
+              "timestamp": "2026-01-15T09:00:00Z",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "host": "demo-host",
+              "source": "synthetic",
+              "event_ids": [
+                "PUR-008-PR-0"
+              ],
+              "count": 1,
+              "status": "review_required",
+              "description": "Changement de privilège signalé",
+              "alert_id": "AL-0001"
+            }
+          ],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-008-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "privilege_change",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "soc_alerts": [],
+          "soc_events": [
+            {
+              "id": "PUR-008-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "auth_success",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "",
+              "destination_zone": "",
+              "bytes_out": 0
+            }
+          ],
+          "reference_alerts": [],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-008-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "privilege_change",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PUR-009",
+      "title": "Alerte PowerShell",
+      "playbook": "PB-005",
+      "expected": [
+        "PR-005"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Consulter alerte endpoint et contexte ; aucun script offensif exécuté.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "PR-005"
+          ],
+          "reference_alerts": [
+            {
+              "rule_id": "PR-005",
+              "title": "Alerte PowerShell",
+              "severity": "medium",
+              "mitre": "T1059.001",
+              "timestamp": "2026-01-15T09:00:00Z",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "host": "demo-host",
+              "source": "synthetic",
+              "event_ids": [
+                "PUR-009-PR-0"
+              ],
+              "count": 1,
+              "status": "review_required",
+              "description": "Signal préclassé de télémétrie, pas analyse de commandes",
+              "alert_id": "AL-0001"
+            }
+          ],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-009-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "powershell_alert",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "reference_alerts": [],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-009-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "powershell_alert",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PUR-010",
+      "title": "Signal EDR malware (scénario ransomware)",
+      "playbook": "PB-010",
+      "expected": [
+        "PR-008"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Qualifier signal et impact ; PB-008 pour triage EDR, PB-010 si suspicion ransomware confirmée.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "PR-008"
+          ],
+          "reference_alerts": [
+            {
+              "rule_id": "PR-008",
+              "title": "Alerte EDR malware",
+              "severity": "high",
+              "mitre": "",
+              "timestamp": "2026-01-15T09:00:00Z",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "host": "demo-host",
+              "source": "synthetic",
+              "event_ids": [
+                "PUR-010-PR-0"
+              ],
+              "count": 1,
+              "status": "review_required",
+              "description": "Alerte EDR préclassée, technique non attribuée",
+              "alert_id": "AL-0001"
+            }
+          ],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-010-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "malware_alert",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "reference_alerts": [],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-010-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "malware_alert",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PUR-011",
+      "title": "Transfert sortant inhabituel",
+      "playbook": "PB-011",
+      "expected": [
+        "D004"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Qualifier volume, destination et légitimité ; aucune donnée transférée.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "D004"
+          ],
+          "soc_alerts": [
+            {
+              "alert_id": "A001",
+              "rule": "D004",
+              "severity": "medium",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "evidence_ids": [
+                "PUR-011-D-0"
+              ],
+              "detail": "120.00 MiB in 10 minutes to one external destination."
+            }
+          ],
+          "soc_events": [
+            {
+              "id": "PUR-011-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "network_transfer",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "198.51.100.10",
+              "destination_zone": "external",
+              "bytes_out": 125829120
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "soc_alerts": [],
+          "soc_events": [
+            {
+              "id": "PUR-011-D-0",
+              "timestamp": "2026-01-15T09:00:00.000000Z",
+              "kind": "network_transfer",
+              "actor": "demo-user",
+              "host": "demo-host",
+              "source_ip": "192.0.2.10",
+              "destination": "198.51.100.10",
+              "destination_zone": "external",
+              "bytes_out": 20971520
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PUR-012",
+      "title": "Alerte intégrité des journaux",
+      "playbook": "PB-006",
+      "expected": [
+        "PR-006"
+      ],
+      "mode": "synthetic_positive_negative",
+      "positive_ok": true,
+      "negative_ok": true,
+      "passed": true,
+      "action": "Vérifier activité administrative, collecte et intégrité des preuves.",
+      "evidence": {
+        "positive": {
+          "rule_ids": [
+            "PR-006"
+          ],
+          "reference_alerts": [
+            {
+              "rule_id": "PR-006",
+              "title": "Effacement de journaux",
+              "severity": "high",
+              "mitre": "T1070.001",
+              "timestamp": "2026-01-15T09:00:00Z",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "host": "demo-host",
+              "source": "synthetic",
+              "event_ids": [
+                "PUR-012-PR-0"
+              ],
+              "count": 1,
+              "status": "review_required",
+              "description": "Événement signalé de suppression de journal",
+              "alert_id": "AL-0001"
+            }
+          ],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-012-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "log_clear",
+              "signal": "review",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        },
+        "negative": {
+          "rule_ids": [],
+          "reference_alerts": [],
+          "reference_events": [
+            {
+              "lab": "pinkred",
+              "event_id": "PUR-012-PR-0",
+              "timestamp": "2026-01-15T09:00:00+00:00",
+              "lab_bucket": "1768467600",
+              "source": "synthetic",
+              "host": "demo-host",
+              "user": "demo-user",
+              "source_ip": "192.0.2.10",
+              "event_type": "log_clear",
+              "signal": "normal",
+              "message": "Fictional Purple Team fixture"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "count": 12,
+  "passed": 12,
+  "positive_passed": 12,
+  "negative_passed": 12
+}

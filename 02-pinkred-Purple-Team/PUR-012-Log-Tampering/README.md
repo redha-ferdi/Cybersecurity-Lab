@@ -1,0 +1,15 @@
+# PUR-012 — Alerte intégrité des journaux
+**pinkred · Redha Ferdi · 2026**
+
+- Source : Rejouer les événements JSON synthétiques construits par le moteur ; aucun incident ni système réel.
+- Règles à valider : PR-006.
+- Référence : MITRE T1070.001 (hypothèse). Mapping pédagogique, pas une attribution.
+- Procédure : [PB-006](https://github.com/redha-ferdi/Cybersecurity/blob/main/09-Incident-Response/Playbooks/PB-006-Log-Tampering.md). Qualifier avant décision ; aucune action automatique.
+
+## Déroulement
+1. Noter le périmètre et l'identifiant de l'exercice.
+2. Exécuter le moteur Purple Team, relever preuve, règle et résultat.
+3. Étudier l'alerte / le contrôle et un faux positif possible.
+4. Vérifier activité administrative, collecte et intégrité des preuves.
+5. Documenter la décision humaine et les preuves minimisées.
+6. Rejouer le contrôle négatif synthétique ; ce n’est pas une remédiation réelle. Vérifier que le signal attendu disparaît, sans conclure à l'absence de risque.

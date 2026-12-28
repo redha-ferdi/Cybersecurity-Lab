@@ -1,0 +1,15 @@
+# PUR-005 — Durcissement HTTP
+**pinkred · Redha Ferdi · 2026**
+
+- Source : Exécuter le test PT-05 sur les fixtures HTTP loopback via l'export Pentest-Lab.
+- Règles à valider : WEB-05.
+- Référence : OWASP Secure Headers. Mapping pédagogique, pas une attribution.
+- Procédure : [PB-014](https://github.com/redha-ferdi/Cybersecurity/blob/main/09-Incident-Response/Playbooks/PB-014-Critical-Vulnerability.md). Utiliser comme modèle de traitement de vulnérabilité, selon criticité, pas comme preuve d’incident.
+
+## Déroulement
+1. Noter le périmètre et l'identifiant de l'exercice.
+2. Exécuter le moteur Purple Team, relever preuve, règle et résultat.
+3. Étudier l'alerte / le contrôle et un faux positif possible.
+4. Comparer en-têtes attendus et constatés ; appliquer configuration approuvée. Contrôle de posture, pas une alerte SOC native.
+5. Documenter la décision humaine et les preuves minimisées.
+6. Comparer les preuves de la variante corrigée. Vérifier que le signal attendu disparaît, sans conclure à l'absence de risque.

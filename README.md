@@ -1,12 +1,56 @@
-# Cybersecurity Lab | Redha Ferdi
+# pinkred Cybersecurity-Lab V2 — Blue & Purple Team
 
 SOC • SIEM • Detection engineering • Threat triage • Incident response
 
-Laboratoire autonome de cybersécurité défensive, conçu pour illustrer l'analyse de journaux, la corrélation d'événements, la qualification d'alertes et le suivi de remédiation. Il complète mon dépôt `Cybersecurity`, consacré à la gouvernance, l'audit et la gestion des risques.
+Laboratoire autonome de cybersécurité défensive, conçu pour illustrer l'analyse de journaux, la corrélation d'événements, la qualification d'alertes et le suivi de remédiation. Il complète le référentiel Cybersecurity (GRC, architecture SIEM, règles PR et playbooks PB).
 
 Ce dépôt est une **simulation pédagogique**. Les identités, hôtes, adresses, chronologies et résultats sont fictifs. Il ne contient aucun journal client, secret, données de santé ou outil d'attaque. Les alertes ne constituent pas une preuve de compromission.
 
-## Workflow SOC
+![pinkred](assets/pinkred.webp)
+
+## Parcours Purple Team
+
+- [Cybersecurity](https://github.com/redha-ferdi/Cybersecurity) : référentiel GRC / architecture / PR / PB.
+- [Pentest-Lab](https://github.com/redha-ferdi/Pentest-Lab) : preuves de cinq tests Web/API loopback avant/après.
+- **Ce dépôt** : SOC opérationnel D001–D004, investigations SQL, orchestration de 12 exercices PUR, contrôles et restitution.
+
+```mermaid
+flowchart LR
+ PT[Pentest-Lab : preuves locales] --> PUR[Cybersecurity-Lab : Purple Team]
+ SYN[Fixtures synthétiques] --> PUR
+ REF[Cybersecurity : PR et PB] --> PUR
+ PUR --> SOC[Détection et preuves]
+ SOC --> REPORT[Rapport et dashboard]
+ REPORT --> REVIEW[Revue humaine et re-test]
+```
+
+| Dossier | Rôle |
+|---|---|
+| [01-Blue-Team](01-Blue-Team/) | Accès au SOC historique et investigations |
+| [02-pinkred-Purple-Team](02-pinkred-Purple-Team/) | 12 scénarios et catalogue |
+| [03-SIEM-Detection-Validation](03-SIEM-Detection-Validation/) | Périmètre de validation et mappings |
+| [04-Incident-Response-Exercises](04-Incident-Response-Exercises/) | Procédures et validation humaine |
+| [05-Forensic-Investigations](05-Forensic-Investigations/) | Analyse des preuves synthétiques |
+| [06-SOC-Automation](06-SOC-Automation/) | Runbook et automatisation sans action système |
+| [07-pinkred-Purple-Team-Engine](07-pinkred-Purple-Team-Engine/) | Exécution locale |
+| [08-pinkred-SOC-Dashboard](08-pinkred-SOC-Dashboard/) | Tableau de bord filtrable |
+| [09-Reports](09-Reports/) | Rapport de référence |
+| [10-MITRE-ATTACK-Coverage](10-MITRE-ATTACK-Coverage/) | Hypothèses ATT&CK / limites |
+
+### Exécution intégrée
+Cloner les trois dépôts côte à côte (comme dans GitHub Desktop). Depuis Cybersecurity-Lab :
+```bash
+python src/purple_team.py --output purple-output
+python -m unittest discover -s tests -v
+node tests/test_purple_dashboard.cjs
+```
+Le dossier de sortie doit être nouveau. Le moteur exécute les deux modules locaux des dépôts frères et les règles SOC existantes, sans connexion Internet, sauf HTTP loopback des fixtures Pentest. Ouvrir `purple-output/dashboard.html`. Sous Windows, `launch-purple.bat` utilise le même moteur et refuse d'écraser un rapport existant.
+
+Les WEB-01 à 05 sont des contrôles de preuves de test ; les signaux PR préclassés et les contrôles négatifs synthétiques ne simulent pas une vraie attaque. Aucun résultat de couverture commerciale native n'est revendiqué. [Arborescence](TREE.md).
+
+Les tests GitHub Actions de ce dépôt vérifient les modules locaux. La validation intégrée exige les trois dépôts ; elle est exécutée localement avec le moteur décrit ci-dessus.
+
+## Workflow SOC historique
 
 ```mermaid
 flowchart LR
@@ -55,9 +99,4 @@ Les seuils sont des exemples, pas des seuils universels pour un SOC. Les alertes
 
 Mon parcours en infrastructure, sécurité opérationnelle, gestion des incidents et systèmes critiques constitue le contexte de ce portfolio. Ce laboratoire est un projet de démonstration autonome, non un rapport d'incident réel ni une preuve de déploiement d'un SIEM commercial.
 
-**Redha Ferdi — Infrastructure & Operations / IT Architecture / Cybersecurity**
-
-## Interface de démonstration
-
-[Ouvrir le tableau de bord](dashboard/index.html) en local après téléchargement du dépôt (double-clic sur le fichier HTML). Aucun serveur, compte, dépendance externe ni accès réseau requis. Les indicateurs utilisent les exemples existants ; les résultats ne représentent pas un système réel.
-
+**pinkred · Redha Ferdi · 2026** · Développement assisté par IA, à relire avant usage professionnel.
