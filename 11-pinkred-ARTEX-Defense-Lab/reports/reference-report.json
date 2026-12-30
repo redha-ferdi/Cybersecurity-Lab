@@ -1,0 +1,229 @@
+{
+  "author": "Redha Ferdi",
+  "brand": "pinkred",
+  "schema": "pinkred.artex-defense.v1",
+  "scope": "Synthetic preclassified defender signals; no ARTEX binary or attribution",
+  "actions_executed": false,
+  "event_count": 27,
+  "alert_count": 8,
+  "cases": [
+    {
+      "id": "ARTEX-001",
+      "description": "Web : anomalies répétées",
+      "expected": [
+        "ARX-001"
+      ],
+      "observed": [
+        "ARX-001"
+      ],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-002",
+      "description": "Identité : anomalies et droits sensibles",
+      "expected": [
+        "ARX-002"
+      ],
+      "observed": [
+        "ARX-002"
+      ],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-003",
+      "description": "Données : accès sensible et signal réseau",
+      "expected": [
+        "ARX-003"
+      ],
+      "observed": [
+        "ARX-003"
+      ],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-004",
+      "description": "Corrélation de trois sources",
+      "expected": [
+        "ARX-004"
+      ],
+      "observed": [
+        "ARX-004"
+      ],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-005",
+      "description": "Endpoint : droits sensibles",
+      "expected": [
+        "ARX-005"
+      ],
+      "observed": [
+        "ARX-005"
+      ],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-006",
+      "description": "Activité normale : contrôle négatif",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-007",
+      "description": "Signaux hors fenêtre : contrôle négatif",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-008",
+      "description": "Entités distinctes : contrôle négatif",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-009",
+      "description": "Anomalie Web isolée : contrôle négatif",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "ARTEX-010",
+      "description": "Plusieurs règles attendues",
+      "expected": [
+        "ARX-002",
+        "ARX-004",
+        "ARX-005"
+      ],
+      "observed": [
+        "ARX-002",
+        "ARX-004",
+        "ARX-005"
+      ],
+      "passed": true
+    }
+  ],
+  "alerts": [
+    {
+      "case_id": "ARTEX-001",
+      "entity": "demo-a",
+      "rule": "ARX-001",
+      "title": "Anomalies Web répétées",
+      "severity": "medium",
+      "playbook": "PB-014",
+      "evidence_ids": [
+        "ARTEX-001-E01",
+        "ARTEX-001-E02",
+        "ARTEX-001-E03",
+        "ARTEX-001-E04"
+      ],
+      "observed_at": "2026-01-01T10:01:00+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-002",
+      "entity": "demo-b",
+      "rule": "ARX-002",
+      "title": "Identité et droits sensibles",
+      "severity": "high",
+      "playbook": "PB-002 / PB-004",
+      "evidence_ids": [
+        "ARTEX-002-E01",
+        "ARTEX-002-E02"
+      ],
+      "observed_at": "2026-01-01T11:00:30+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-003",
+      "entity": "demo-c",
+      "rule": "ARX-003",
+      "title": "Accès sensible et signal de transfert",
+      "severity": "high",
+      "playbook": "PB-011",
+      "evidence_ids": [
+        "ARTEX-003-E01",
+        "ARTEX-003-E02"
+      ],
+      "observed_at": "2026-01-01T12:01:30+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-004",
+      "entity": "demo-d",
+      "rule": "ARX-004",
+      "title": "Signaux Web, identité et endpoint corrélés",
+      "severity": "high",
+      "playbook": "PB-002 / PB-008",
+      "evidence_ids": [
+        "ARTEX-004-E01",
+        "ARTEX-004-E02",
+        "ARTEX-004-E03"
+      ],
+      "observed_at": "2026-01-01T13:02:00+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-005",
+      "entity": "demo-e",
+      "rule": "ARX-005",
+      "title": "Alerte endpoint et droits sensibles",
+      "severity": "high",
+      "playbook": "PB-004 / PB-008",
+      "evidence_ids": [
+        "ARTEX-005-E01",
+        "ARTEX-005-E02"
+      ],
+      "observed_at": "2026-01-01T14:01:00+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-010",
+      "entity": "demo-k",
+      "rule": "ARX-002",
+      "title": "Identité et droits sensibles",
+      "severity": "high",
+      "playbook": "PB-002 / PB-004",
+      "evidence_ids": [
+        "ARTEX-010-E02",
+        "ARTEX-010-E04"
+      ],
+      "observed_at": "2026-01-01T19:01:00+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-010",
+      "entity": "demo-k",
+      "rule": "ARX-004",
+      "title": "Signaux Web, identité et endpoint corrélés",
+      "severity": "high",
+      "playbook": "PB-002 / PB-008",
+      "evidence_ids": [
+        "ARTEX-010-E01",
+        "ARTEX-010-E02",
+        "ARTEX-010-E03"
+      ],
+      "observed_at": "2026-01-01T19:00:40+00:00",
+      "status": "review_required"
+    },
+    {
+      "case_id": "ARTEX-010",
+      "entity": "demo-k",
+      "rule": "ARX-005",
+      "title": "Alerte endpoint et droits sensibles",
+      "severity": "high",
+      "playbook": "PB-004 / PB-008",
+      "evidence_ids": [
+        "ARTEX-010-E03",
+        "ARTEX-010-E04"
+      ],
+      "observed_at": "2026-01-01T19:01:00+00:00",
+      "status": "review_required"
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

@@ -1,0 +1,56 @@
+{
+  "ARTEX-001": {
+    "description": "Web : anomalies répétées",
+    "rules": [
+      "ARX-001"
+    ]
+  },
+  "ARTEX-002": {
+    "description": "Identité : anomalies et droits sensibles",
+    "rules": [
+      "ARX-002"
+    ]
+  },
+  "ARTEX-003": {
+    "description": "Données : accès sensible et signal réseau",
+    "rules": [
+      "ARX-003"
+    ]
+  },
+  "ARTEX-004": {
+    "description": "Corrélation de trois sources",
+    "rules": [
+      "ARX-004"
+    ]
+  },
+  "ARTEX-005": {
+    "description": "Endpoint : droits sensibles",
+    "rules": [
+      "ARX-005"
+    ]
+  },
+  "ARTEX-006": {
+    "description": "Activité normale : contrôle négatif",
+    "rules": []
+  },
+  "ARTEX-007": {
+    "description": "Signaux hors fenêtre : contrôle négatif",
+    "rules": []
+  },
+  "ARTEX-008": {
+    "description": "Entités distinctes : contrôle négatif",
+    "rules": []
+  },
+  "ARTEX-009": {
+    "description": "Anomalie Web isolée : contrôle négatif",
+    "rules": []
+  },
+  "ARTEX-010": {
+    "description": "Plusieurs règles attendues",
+    "rules": [
+      "ARX-002",
+      "ARX-004",
+      "ARX-005"
+    ]
+  }
+}

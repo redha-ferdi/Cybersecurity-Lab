@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ARX-001",
+    "title": "Anomalies Web répétées",
+    "required": {
+      "web_anomaly": 4
+    },
+    "min_sources": 1,
+    "window_seconds": 300,
+    "severity": "medium",
+    "playbook": "PB-014"
+  },
+  {
+    "id": "ARX-002",
+    "title": "Identité et droits sensibles",
+    "required": {
+      "identity_anomaly": 1,
+      "privileged_change": 1
+    },
+    "min_sources": 1,
+    "window_seconds": 300,
+    "severity": "high",
+    "playbook": "PB-002 / PB-004"
+  },
+  {
+    "id": "ARX-003",
+    "title": "Accès sensible et signal de transfert",
+    "required": {
+      "sensitive_read": 1,
+      "egress_alert": 1
+    },
+    "min_sources": 2,
+    "window_seconds": 300,
+    "severity": "high",
+    "playbook": "PB-011"
+  },
+  {
+    "id": "ARX-004",
+    "title": "Signaux Web, identité et endpoint corrélés",
+    "required": {
+      "web_anomaly": 1,
+      "identity_anomaly": 1,
+      "endpoint_alert": 1
+    },
+    "min_sources": 3,
+    "window_seconds": 300,
+    "severity": "high",
+    "playbook": "PB-002 / PB-008"
+  },
+  {
+    "id": "ARX-005",
+    "title": "Alerte endpoint et droits sensibles",
+    "required": {
+      "endpoint_alert": 1,
+      "privileged_change": 1
+    },
+    "min_sources": 2,
+    "window_seconds": 300,
+    "severity": "high",
+    "playbook": "PB-004 / PB-008"
+  }
+]

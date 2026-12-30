@@ -1,0 +1,245 @@
+[
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-001",
+    "event_id": "ARTEX-001-E01",
+    "time": "2026-01-01T10:00:00+00:00",
+    "entity": "demo-a",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-001",
+    "event_id": "ARTEX-001-E02",
+    "time": "2026-01-01T10:00:20+00:00",
+    "entity": "demo-a",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-001",
+    "event_id": "ARTEX-001-E03",
+    "time": "2026-01-01T10:00:40+00:00",
+    "entity": "demo-a",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-001",
+    "event_id": "ARTEX-001-E04",
+    "time": "2026-01-01T10:01:00+00:00",
+    "entity": "demo-a",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-002",
+    "event_id": "ARTEX-002-E01",
+    "time": "2026-01-01T11:00:00+00:00",
+    "entity": "demo-b",
+    "source": "iam",
+    "kind": "identity_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-002",
+    "event_id": "ARTEX-002-E02",
+    "time": "2026-01-01T11:00:30+00:00",
+    "entity": "demo-b",
+    "source": "iam",
+    "kind": "privileged_change"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-003",
+    "event_id": "ARTEX-003-E01",
+    "time": "2026-01-01T12:00:00+00:00",
+    "entity": "demo-c",
+    "source": "dlp",
+    "kind": "sensitive_read"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-003",
+    "event_id": "ARTEX-003-E02",
+    "time": "2026-01-01T12:01:30+00:00",
+    "entity": "demo-c",
+    "source": "network",
+    "kind": "egress_alert"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-004",
+    "event_id": "ARTEX-004-E01",
+    "time": "2026-01-01T13:00:00+00:00",
+    "entity": "demo-d",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-004",
+    "event_id": "ARTEX-004-E02",
+    "time": "2026-01-01T13:01:00+00:00",
+    "entity": "demo-d",
+    "source": "iam",
+    "kind": "identity_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-004",
+    "event_id": "ARTEX-004-E03",
+    "time": "2026-01-01T13:02:00+00:00",
+    "entity": "demo-d",
+    "source": "edr",
+    "kind": "endpoint_alert"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-005",
+    "event_id": "ARTEX-005-E01",
+    "time": "2026-01-01T14:00:00+00:00",
+    "entity": "demo-e",
+    "source": "edr",
+    "kind": "endpoint_alert"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-005",
+    "event_id": "ARTEX-005-E02",
+    "time": "2026-01-01T14:01:00+00:00",
+    "entity": "demo-e",
+    "source": "iam",
+    "kind": "privileged_change"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-006",
+    "event_id": "ARTEX-006-E01",
+    "time": "2026-01-01T15:00:00+00:00",
+    "entity": "demo-f",
+    "source": "application",
+    "kind": "normal_activity"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-006",
+    "event_id": "ARTEX-006-E02",
+    "time": "2026-01-01T15:00:40+00:00",
+    "entity": "demo-f",
+    "source": "application",
+    "kind": "normal_activity"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-006",
+    "event_id": "ARTEX-006-E03",
+    "time": "2026-01-01T15:01:20+00:00",
+    "entity": "demo-f",
+    "source": "application",
+    "kind": "normal_activity"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-006",
+    "event_id": "ARTEX-006-E04",
+    "time": "2026-01-01T15:02:00+00:00",
+    "entity": "demo-f",
+    "source": "application",
+    "kind": "normal_activity"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-006",
+    "event_id": "ARTEX-006-E05",
+    "time": "2026-01-01T15:02:40+00:00",
+    "entity": "demo-f",
+    "source": "application",
+    "kind": "normal_activity"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-007",
+    "event_id": "ARTEX-007-E01",
+    "time": "2026-01-01T16:00:00+00:00",
+    "entity": "demo-g",
+    "source": "iam",
+    "kind": "identity_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-007",
+    "event_id": "ARTEX-007-E02",
+    "time": "2026-01-01T16:05:01+00:00",
+    "entity": "demo-g",
+    "source": "iam",
+    "kind": "privileged_change"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-008",
+    "event_id": "ARTEX-008-E01",
+    "time": "2026-01-01T17:00:00+00:00",
+    "entity": "demo-h",
+    "source": "dlp",
+    "kind": "sensitive_read"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-008",
+    "event_id": "ARTEX-008-E02",
+    "time": "2026-01-01T17:00:10+00:00",
+    "entity": "demo-i",
+    "source": "network",
+    "kind": "egress_alert"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-009",
+    "event_id": "ARTEX-009-E01",
+    "time": "2026-01-01T18:00:00+00:00",
+    "entity": "demo-j",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-010",
+    "event_id": "ARTEX-010-E01",
+    "time": "2026-01-01T19:00:00+00:00",
+    "entity": "demo-k",
+    "source": "waf",
+    "kind": "web_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-010",
+    "event_id": "ARTEX-010-E02",
+    "time": "2026-01-01T19:00:20+00:00",
+    "entity": "demo-k",
+    "source": "iam",
+    "kind": "identity_anomaly"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-010",
+    "event_id": "ARTEX-010-E03",
+    "time": "2026-01-01T19:00:40+00:00",
+    "entity": "demo-k",
+    "source": "edr",
+    "kind": "endpoint_alert"
+  },
+  {
+    "synthetic": true,
+    "case_id": "ARTEX-010",
+    "event_id": "ARTEX-010-E04",
+    "time": "2026-01-01T19:01:00+00:00",
+    "entity": "demo-k",
+    "source": "iam",
+    "kind": "privileged_change"
+  }
+]
