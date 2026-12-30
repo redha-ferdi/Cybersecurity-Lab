@@ -76,8 +76,6 @@ La requête est limitée à l'API sur 127.0.0.1:11434, sans outil d'exécution o
 - [Agence du Numérique en Santé — risque lié à ARTEX pour la santé](https://esante.gouv.fr/produits-services/cybersecurite/cyberveille/ressources/artex-l-ia-agentique-accelere-les-operations-cyber-un-risque-surveiller-pour-le-secteur-de-la-sante)
 - [Ollama — API generate](https://docs.ollama.com/api/generate)
 
-Projet personnel de démonstration technique, développé dans le cadre de ma veille technologique et de ma démarche d'amélioration continue. Les scénarios sont documentés et validés dans un environnement de laboratoire contrôlé.
-
 La validation porte exclusivement sur les fixtures testées.
 
 **Redha Ferdi | pinkred**
