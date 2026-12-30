@@ -42,6 +42,7 @@ flowchart LR
 | [08-pinkred-SOC-Dashboard](08-pinkred-SOC-Dashboard/) | Tableau de bord filtrable |
 | [09-Reports](09-Reports/) | Rapport de référence |
 | [10-MITRE-ATTACK-Coverage](10-MITRE-ATTACK-Coverage/) | Hypothèses ATT&CK / limites |
+| [11-pinkred-ARTEX-Defense-Lab](11-pinkred-ARTEX-Defense-Lab/) | Veille ARTEX, détection comportementale, corrélation SIEM, playbooks et analyse IA locale |
 
 ### Exécution intégrée
 Cloner les trois dépôts côte à côte (comme dans GitHub Desktop). Depuis Cybersecurity-Lab :
